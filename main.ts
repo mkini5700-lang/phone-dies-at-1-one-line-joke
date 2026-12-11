@@ -76,6 +76,14 @@ function validate(line: string): void {
   if (!line.endsWith(".")) {
     fail("entry must end with a period");
   }
+  // The line's rhythm hangs on exactly three em dashes: one closing
+  // the opening beat's clause, one cutting the farewell off mid-word,
+  // one opening the punch. A missing or extra dash would flatten the
+  // pauses the joke is timed on.
+  const dashCount = line.split("—").length - 1;
+  if (dashCount !== 3) {
+    fail(`entry must hold exactly three em dashes, found ${dashCount}`);
+  }
   if (line.includes("  ")) {
     fail("entry contains a double space");
   }
